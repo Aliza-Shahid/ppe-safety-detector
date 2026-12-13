@@ -1,0 +1,16 @@
+# Python 3.11. Versions pinned to the set the test suite, CLI and dashboard were verified with.
+# On Windows, pip's default torch wheel is CPU-only, which is what this project uses.
+ultralytics==8.4.236
+torch==2.15.0
+torchvision==0.29.2
+opencv-python==5.1.0.95
+numpy==2.4.6
+pillow==13.0.0
+PyYAML==6.0.4
+requests==2.34.2
+python-dotenv==1.2.4
+streamlit==1.68.0
+pandas==3.1.2
+
+# tests
+pytest==9.2.0
