@@ -38,7 +38,7 @@ hardhat or a high-visibility vest and notifies a supervisor, while keeping a sea
 - **Streamlit dashboard**: image upload, browser webcam snapshot, video upload with a progress
   bar, adjustable thresholds, alert/report toggles, violations table and charts.
 - **Configurable**: every threshold via CLI flags or `config.yaml`; current values are the defaults.
-- **Tests**: 57 offline pytest tests (no network, no GPU) plus a real-model smoke test that skips
+- **Tests**: 55 offline pytest tests (no network, no GPU) plus 2 real-model smoke tests that skip
   when the weights or test images are absent.
 
 ## Architecture
@@ -115,7 +115,7 @@ Please read these before trusting the numbers above.
 - **Dense or dark scenes** produce many overlapping boxes. Unusual clothing can confuse the vest
   classes (a grey shawl was read as "no vest").
 - **CPU speed.** ~368 ms per frame means checking every 5th frame; a violation needs about
-  3 × 5 frames (~0.6 s at 25 fps) of video to be confirmed, and live webcam runs at a few FPS.
+  about 10–15 frames (~0.4–0.6 s at 25 fps) of video to be confirmed, and live webcam runs at a few FPS.
 - **Per-frame, not per-person.** The confirmation streak is for the whole frame, not tracked
   individuals, and a single image is treated as one check (no temporal confirmation).
 - **Privacy.** Snapshots contain people. They stay in the git-ignored `outputs/` folder; alerts
