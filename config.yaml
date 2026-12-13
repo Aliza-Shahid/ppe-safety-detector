@@ -1,0 +1,11 @@
+# Optional settings file: python -m src.detector --source <...> --config config.yaml
+# These are the built-in defaults; CLI flags override anything set here.
+weights: models/best.pt
+conf: 0.4             # minimum confidence to keep a detection
+violation_conf: 0.5   # No-Hardhat / No-Safety-Vest must reach this to count as a violation
+imgsz: 640
+skip: 5               # run the model on every 5th video frame
+confirm: 3            # checks in a row before a violation is confirmed
+cooldown: 30          # seconds between Telegram alerts
+db_path: outputs/violations.db
+snapshot_dir: outputs/snapshots
